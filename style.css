@@ -441,6 +441,19 @@ section {
   color: var(--white-faint);
 }
 
+/* 底部落款做成跳转链接时：悬停提亮并加下划线 */
+a.panel-foot {
+  align-self: flex-start;
+  transition: color 0.2s linear, border-color 0.2s linear;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 0.2em;
+}
+
+a.panel-foot:hover {
+  color: var(--white);
+  border-color: var(--white-faint);
+}
+
 /* ---------- 7. 项目 / 笔记：年份 + 标题的横向条目 ---------- */
 .projects {
   position: relative;
