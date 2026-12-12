@@ -85,6 +85,9 @@ nav {
 .nav-links:hover a { opacity: 0.25; }
 .nav-links a:hover { opacity: 1; }
 
+/* 子页上标出当前位置 */
+.nav-links a[aria-current] { border-bottom: 1px solid var(--white-faint); }
+
 /* ---------- 3. 首屏（占满一整屏：顶区小标签 → 主区名字 → 底区信息条） ---------- */
 .hero {
   position: relative;
@@ -455,6 +458,7 @@ a.panel-foot:hover {
 }
 
 /* ---------- 7. 项目 / 笔记：年份 + 标题的横向条目 ---------- */
+/* 也用于子页 projects.html（研究项目整块搬过去，样式不变） */
 .projects {
   position: relative;
 }
@@ -525,6 +529,40 @@ a.panel-foot:hover {
 
 .project a:hover .go {
   border-color: var(--white);
+}
+
+/* ---- 子页 projects.html ---- */
+/* 页脚贴底：body 撑满一屏，main 吃掉剩余高度 */
+.subpage {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.subpage main {
+  flex: 1;
+  padding-top: clamp(1.5rem, 4vh, 2.5rem);   /* 让开固定导航 */
+}
+/* 子页首节贴顶，不需要上沿那条发丝线 */
+.subpage section:first-of-type { border-top: 0; }
+
+/* 返回首页：小字 + 悬停下划线，与站内标签语汇一致 */
+.back {
+  display: inline-block;
+  margin-bottom: clamp(2rem, 5vh, 3rem);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white-dim);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 0.25em;
+  transition: color 0.2s linear, border-color 0.2s linear;
+}
+
+.back:hover {
+  color: var(--white);
+  border-color: var(--white-faint);
 }
 
 /* ---------- 8. 联系 ---------- */
