@@ -565,6 +565,121 @@ a.panel-foot:hover {
   border-color: var(--white-faint);
 }
 
+/* 研究项目页主体：大标题 + 编号大条目，悬停整条反白 */
+.projects-page {
+  --pad: clamp(1.4rem, 5vw, 4rem);   /* 与 section 左右内边距一致，用于条目反白时出血 */
+}
+
+.page-title {
+  font-size: clamp(2.6rem, 7vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+.page-title .latin {
+  display: block;
+  margin-top: clamp(0.7rem, 1.6vh, 1rem);
+  font-size: clamp(0.72rem, 1vw, 0.9rem);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--white-faint);
+}
+
+.page-intro {
+  margin-top: clamp(1.4rem, 3vh, 2rem);
+  max-width: 42rem;
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  line-height: 1.85;
+  color: var(--white-dim);
+}
+
+.plist { margin-top: clamp(3rem, 8vh, 5rem); }
+
+/* 条目：编号列 + 正文列。左右用负边距吃掉 section 内边距，
+   悬停时白色底可通到屏幕两边，不再是卡在蓝场里的白方块。 */
+.pcard {
+  display: grid;
+  grid-template-columns: clamp(4rem, 9vw, 8rem) 1fr;
+  gap: clamp(1.2rem, 4vw, 3rem);
+  align-items: start;
+  margin-inline: calc(-1 * var(--pad));
+  padding: clamp(2.2rem, 6vh, 3.4rem) var(--pad);
+  border-top: 1px solid var(--hairline);
+  transition: background 0.28s ease, color 0.28s ease;
+}
+
+.pcard:last-child { border-bottom: 1px solid var(--hairline); }
+
+/* 编号：空心描边大字，反白时描边转克莱因蓝 */
+.pindex {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.38);
+  transition: -webkit-text-stroke-color 0.28s ease;
+}
+
+.pmeta {
+  display: block;
+  margin-bottom: 0.8rem;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--white-faint);
+  transition: color 0.28s ease;
+}
+
+.pbody h2 {
+  font-size: clamp(1.5rem, 3vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 0.9rem;
+}
+
+.pbody p {
+  max-width: 40rem;
+  font-size: clamp(0.92rem, 1.1vw, 1rem);
+  line-height: 1.8;
+  color: var(--white-dim);
+  transition: color 0.28s ease;
+}
+
+.pbody .go {
+  display: inline-block;
+  margin-top: 1.2rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--white-faint);
+  padding-bottom: 0.25em;
+  transition: border-color 0.28s ease;
+}
+
+/* 悬停：整条反白成白底蓝字 */
+.pcard:hover {
+  background: var(--white);
+  color: var(--klein);
+}
+.pcard:hover .pindex { -webkit-text-stroke-color: var(--klein); }
+.pcard:hover .pmeta { color: rgba(0, 47, 167, 0.55); }
+.pcard:hover .pbody p { color: rgba(0, 47, 167, 0.78); }
+.pcard:hover .go { border-color: rgba(0, 47, 167, 0.5); }
+
+/* 窄屏：编号落到标题上方，条目内左右不再分列 */
+@media (max-width: 640px) {
+  .pcard {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .pindex { font-size: 2rem; }
+}
+
 /* ---------- 8. 联系 ---------- */
 .contact .mail {
   display: inline-block;
