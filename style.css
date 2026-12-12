@@ -47,46 +47,10 @@ a {
   text-decoration: none;
 }
 
-/* ---------- 2. 顶部白色跑马灯条 ---------- */
-.ticker {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 50;
-  background: var(--white);
-  color: var(--klein);
-  overflow: hidden;
-  white-space: nowrap;
-  height: 2rem;
-  display: flex;
-  align-items: center;
-}
-
-.ticker-track {
-  display: inline-flex;
-  gap: 0;
-  animation: tick 28s linear infinite;
-}
-
-.ticker span {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  padding-right: 3.2em;
-}
-
-/* 轨道内放两份完全相同的内容，位移 50% 即可无缝循环 */
-@keyframes tick {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
-/* ---------- 3. 顶部导航 ---------- */
+/* ---------- 2. 顶部导航 ---------- */
 nav {
   position: fixed;
-  top: 2rem;                 /* 让开上方跑马灯条 */
+  top: 0;
   left: 0;
   right: 0;
   z-index: 50;
@@ -121,7 +85,7 @@ nav {
 .nav-links:hover a { opacity: 0.25; }
 .nav-links a:hover { opacity: 1; }
 
-/* ---------- 4. 首屏（占满一整屏：顶区小标签 → 主区名字 → 底区信息条） ---------- */
+/* ---------- 3. 首屏（占满一整屏：顶区小标签 → 主区名字 → 底区信息条） ---------- */
 .hero {
   position: relative;
   min-height: 100vh;        /* 首屏占满一整屏 */
@@ -216,7 +180,7 @@ nav {
   color: var(--white-faint);
 }
 
-/* ---------- 5. 板块通用 ---------- */
+/* ---------- 4. 板块通用 ---------- */
 section {
   border-top: 1px solid var(--hairline);
   padding: clamp(4rem, 10vh, 7rem) clamp(1.4rem, 5vw, 4rem);
@@ -245,7 +209,7 @@ section {
   color: var(--white-faint);
 }
 
-/* ---------- 6. 关于：蓝白棋盘格 ---------- */
+/* ---------- 5. 关于：蓝白棋盘格 ---------- */
 /* 蓝格与白格交替拼接（奇白、偶蓝），同色永不相邻。
    ⚠️ 列数必须为奇数：宽屏 3 列、窄屏 1 列。
    按奇偶着色时，奇数列才能保证任意换行都不出现同色上下相接；
@@ -312,7 +276,7 @@ section {
 }
 .about-info .meta-item:nth-child(even):hover b { color: rgba(0, 47, 167, 0.5); }
 
-/* ---------- 7. 研究兴趣：一条一满屏 ---------- */
+/* ---------- 6. 研究兴趣：一条一满屏 ---------- */
 /* 一条兴趣 = 一整屏。屏内沿用首屏（.hero）的三区结构：顶标签 / 中区 / 底落款。
    中区左右分栏：左栏超大汉字，右栏本人的话，中间一条发丝竖线。
    这样横竖都用满，不靠留白撑高度——只竖着排的话下半屏会空。
@@ -477,7 +441,7 @@ section {
   color: var(--white-faint);
 }
 
-/* ---------- 8. 项目 / 笔记：年份 + 标题的横向条目 ---------- */
+/* ---------- 7. 项目 / 笔记：年份 + 标题的横向条目 ---------- */
 .projects {
   position: relative;
 }
@@ -550,7 +514,7 @@ section {
   border-color: var(--white);
 }
 
-/* ---------- 9. 联系 ---------- */
+/* ---------- 8. 联系 ---------- */
 .contact .mail {
   display: inline-block;
   font-size: clamp(1.6rem, 5vw, 4rem);
@@ -582,7 +546,7 @@ section {
 .contact .social:hover a { opacity: 0.25; }
 .contact .social a:hover { opacity: 1; }
 
-/* ---------- 10. 页脚 ---------- */
+/* ---------- 9. 页脚 ---------- */
 footer {
   border-top: 1px solid var(--hairline);
   padding: 1.6rem clamp(1.4rem, 5vw, 4rem);
@@ -595,7 +559,7 @@ footer {
   color: var(--white-faint);
 }
 
-/* ---------- 11. 滚动淡入 ---------- */
+/* ---------- 10. 滚动淡入 ---------- */
 .reveal {
   opacity: 0;
   transform: translateY(26px);
@@ -611,10 +575,9 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .ticker-track { animation: none; }
 }
 
-/* ---------- 12. 响应式 ---------- */
+/* ---------- 11. 响应式 ---------- */
 @media (max-width: 768px) {
   .project {
     grid-template-columns: 1fr;
