@@ -444,17 +444,33 @@ section {
   color: var(--white-faint);
 }
 
-/* 底部落款做成跳转链接时：悬停提亮并加下划线 */
-a.panel-foot {
+/* 研究兴趣屏底部的研究项目入口：描边按钮，悬停反白 */
+.panel-cta {
   align-self: flex-start;
-  transition: color 0.2s linear, border-color 0.2s linear;
-  border-bottom: 1px solid transparent;
-  padding-bottom: 0.2em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8em;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  padding: 0.95em 1.5em;
+  transition: background 0.22s linear, color 0.22s linear, border-color 0.22s linear;
 }
 
-a.panel-foot:hover {
-  color: var(--white);
-  border-color: var(--white-faint);
+.panel-cta span {
+  transition: transform 0.22s ease;
+}
+
+.panel-cta:hover {
+  background: var(--white);
+  color: var(--klein);
+  border-color: var(--white);
+}
+
+.panel-cta:hover span {
+  transform: translateX(0.25em);
 }
 
 /* ---------- 7. 项目 / 笔记：年份 + 标题的横向条目 ---------- */
