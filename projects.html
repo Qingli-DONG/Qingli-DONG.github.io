@@ -4,73 +4,73 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>研究项目 | 董庆黎 Qingli Dong</title>
-<meta name="description" content="董庆黎的研究项目 —— 301 调查与企业 OFDI、境外机构职能判定、职能判定测试集">
+<meta name="description" content="董庆黎的研究项目：301 调查与中国企业 OFDI，及其配套的境外机构职能判定提示词与测试集">
 <!-- 网页小图标（emoji 版，无需额外图片文件） -->
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
 <!--
-  子页「研究项目」：左栏学术版（academicpages 真实结构）
-  左栏：姓名 / 单位 / 栏目；右栏：项目列表。
+  子页「研究项目」：左栏学术版 · 暖白纸色 + 墨绿主色
+  字体比上一版整体放大一号；三条材料合并为一个项目的配套部分。
   本页不套 style.css（首页是克莱因蓝满版），样式全部内联，零外部依赖。
 -->
 <style>
   :root{
-    --ink:#1d2127;
-    --muted:#5c636b;
-    --faint:#8d949c;
-    --rule:#e6e8eb;
-    --link:#1b4a9c;
-    --chip:#eef1f5;
+    --paper:#f7f5f0;      /* 暖白纸色，替代纯白 */
+    --ink:#1b1d1c;
+    --muted:#555b57;
+    --faint:#8a8f8b;
+    --rule:#e0dbd1;
+    --accent:#1f5b4b;     /* 墨绿 */
+    --accent-soft:#e8efe9;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   body{
-    background:#fff;color:var(--ink);
+    background:var(--paper);color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
-    font-size:14px;line-height:1.75;-webkit-font-smoothing:antialiased;
+    font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;
   }
-  .shell{max-width:980px;margin:0 auto;padding:0 28px}
+  .shell{max-width:1000px;margin:0 auto;padding:0 30px}
 
-  .layout{display:grid;grid-template-columns:212px 1fr;gap:52px;padding:48px 0 72px}
+  .layout{display:grid;grid-template-columns:228px 1fr;gap:56px;padding:52px 0 80px}
 
   /* 左栏：姓名、单位、栏目 */
-  aside{border-right:1px solid var(--rule);padding-right:32px}
-  .who h1{font-size:19px;font-weight:650;letter-spacing:.01em}
+  aside{border-right:1px solid var(--rule);padding-right:34px}
+  .who h1{font-size:22px;font-weight:650;letter-spacing:.01em}
   .who h1 a{color:inherit;text-decoration:none}
-  .who h1 a:hover{color:var(--link)}
-  .who .latin{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-top:3px}
-  .who p{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.7}
-  aside ul{list-style:none;margin-top:24px}
-  aside li{margin:7px 0}
-  aside a{font-size:13px;color:var(--muted);text-decoration:none}
-  aside a:hover{color:var(--link)}
+  .who h1 a:hover{color:var(--accent)}
+  .who .latin{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-top:4px}
+  .who p{font-size:14px;color:var(--muted);margin-top:14px;line-height:1.75}
+  aside ul{list-style:none;margin-top:28px}
+  aside li{margin:9px 0}
+  aside a{font-size:15px;color:var(--muted);text-decoration:none}
+  aside a:hover{color:var(--accent)}
   aside a[aria-current]{color:var(--ink);font-weight:600}
-  .aside-note{margin-top:26px;padding-top:14px;border-top:1px solid var(--rule);font-size:11.5px;color:var(--faint);line-height:1.7}
 
-  /* 右栏：项目列表 */
-  .back{font-size:12px;color:var(--faint);text-decoration:none}
+  /* 右栏：项目 */
+  .back{font-size:13.5px;color:var(--faint);text-decoration:none}
   .back:hover{color:var(--ink)}
-  h2.page{font-size:21px;font-weight:650;letter-spacing:-.005em;margin:16px 0 8px}
-  .intro{font-size:13.8px;color:var(--muted);max-width:40em;margin-bottom:30px}
+  h2.page{font-size:28px;font-weight:650;letter-spacing:-.01em;margin:18px 0 10px}
 
-  .entry{padding:18px 0 20px;border-top:1px solid var(--rule)}
+  .entry{padding:24px 0 26px;border-top:1px solid var(--rule)}
   .entry:last-child{border-bottom:1px solid var(--rule)}
   .chip{
-    display:inline-block;background:var(--chip);color:var(--muted);
-    font-size:11px;letter-spacing:.05em;padding:2px 8px;border-radius:3px;margin-bottom:8px;
+    display:inline-block;background:var(--accent-soft);color:var(--accent);
+    font-size:12.5px;letter-spacing:.05em;padding:3px 10px;border-radius:3px;margin-bottom:10px;
   }
-  .entry h3{font-size:16px;font-weight:600;line-height:1.5;margin-bottom:5px}
+  .entry h3{font-size:20px;font-weight:650;line-height:1.5;margin-bottom:8px}
   .entry h3 a{color:var(--ink);text-decoration:none}
-  .entry h3 a:hover{color:var(--link);text-decoration:underline}
-  .entry p{font-size:13.8px;color:var(--muted);max-width:38em}
-  .go{display:inline-block;margin-top:7px;font-size:12.5px;color:var(--link);text-decoration:none}
+  .entry h3 a:hover{color:var(--accent);text-decoration:underline}
+  .entry p{font-size:16px;color:var(--muted);max-width:36em}
+  .go{display:inline-block;margin-top:6px;font-size:15px;color:var(--accent);text-decoration:none}
   .go:hover{text-decoration:underline}
 
-  footer{border-top:1px solid var(--rule);padding:16px 0 26px;font-size:12px;color:var(--faint)}
+
+  footer{border-top:1px solid var(--rule);padding:18px 0 30px;font-size:13.5px;color:var(--faint)}
   footer .shell{display:flex;justify-content:space-between}
 
-  @media(max-width:820px){
-    .layout{grid-template-columns:1fr;gap:24px;padding-top:28px}
-    aside{border-right:0;border-bottom:1px solid var(--rule);padding:0 0 18px}
-    aside ul{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
+  @media(max-width:840px){
+    .layout{grid-template-columns:1fr;gap:26px;padding-top:30px}
+    aside{border-right:0;border-bottom:1px solid var(--rule);padding:0 0 20px}
+    aside ul{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px}
   }
 </style>
 </head>
@@ -93,35 +93,19 @@
           <li><a href="index.html#notes">笔记</a></li>
           <li><a href="index.html#contact">联系</a></li>
         </ul>
-        <div class="aside-note">2026 · 经济学 · 数据 · 代码</div>
       </aside>
 
-      <!-- ==================== 右栏：研究项目列表 ==================== -->
+      <!-- ==================== 右栏：研究项目 ==================== -->
       <main>
         <a class="back" href="index.html">← 返回首页</a>
         <h2 class="page">研究项目</h2>
-        <p class="intro">三条线：用海关与名录数据识别企业出海，用文本规则判定境外机构职能，再把判定本身做成可复用的标准。</p>
 
         <div class="entry">
           <span class="chip">2026 · 实证研究</span>
-          <h3><a href="notes/project-301-ofdi.html">301 调查与中国企业 OFDI 实证研究</a></h3>
-          <p>基于中国海关出口企业匹配面板数据，用多期双重差分法识别美国 301 调查对企业对外直接投资的影响，覆盖基准回归、平行趋势检验、稳健性检验、机制分析与异质性分析。</p>
+          <h3><a href="notes/project-301-ofdi.html">301 调查与中国企业 OFDI：区位选择与境外机构职能</a></h3>
           <a class="go" href="notes/project-301-ofdi.html">查看项目 →</a>
         </div>
 
-        <div class="entry">
-          <span class="chip">2026 · 方法工具</span>
-          <h3><a href="notes/function-prompt-v2.html">境外机构职能判定提示词（切语块版）</a></h3>
-          <p>用于判别中国企业境外机构价值链职能的标注提示词：先按语法切分经营范围中的活动语块，再逐块识别谓词并映射职能标签，配证据绑定与自检清单。</p>
-          <a class="go" href="notes/function-prompt-v2.html">查看提示词 →</a>
-        </div>
-
-        <div class="entry">
-          <span class="chip">2026 · 标注数据</span>
-          <h3><a href="notes/function-test-200.html">职能判定测试集：200 条经营范围标注</a></h3>
-          <p>按六类价值链职能标注的 200 条境外机构经营范围，附样本构造、判定规则与标注性质的说明。</p>
-          <a class="go" href="notes/function-test-200.html">查看测试集 →</a>
-        </div>
       </main>
 
     </div>
